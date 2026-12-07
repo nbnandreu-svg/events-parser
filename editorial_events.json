@@ -43,6 +43,14 @@
       "vertical": "it",
       "text": "Linux Foundation ожидает более 2 000 участников Open Nexus China 2027.",
       "url": "https://events.linuxfoundation.org/wp-content/uploads/2026/11/AAIF27_AGNTSummit_AGNTCon_Global_110926-2.pdf"
+    },
+    {
+      "id": "ev-a02ba756006e2792",
+      "country": "Китай",
+      "starts_at": "2026-12-12",
+      "vertical": "it",
+      "url": "https://www.lfopensource.cn/pytorch-day-china/attend/see-whos-attending/",
+      "text": "В опубликованном организатором списке зарегистрированных представлены более 40 компаний, университетов и исследовательских организаций, включая AMD, Huawei, NVIDIA и Пекинский университет."
     }
   ],
   "corrections": [
@@ -75,6 +83,67 @@
       "ends_at": "2027-03-31",
       "status": "date_corrected",
       "url": "https://www.n-g-k.ru/?page=meropr133"
+    },
+    {
+      "ids": [
+        "ev-9506806bd12c2258",
+        "ev-520890c6a4de0042"
+      ],
+      "original_date": "2027-02-17",
+      "starts_at": "2027-02-17",
+      "ends_at": "2027-02-18",
+      "status": "date_corrected",
+      "url": "https://esresforum.ru/"
+    },
+    {
+      "ids": [
+        "ev-b15c28ec7e778c26"
+      ],
+      "original_date": "2027-01-26",
+      "starts_at": "2027-01-26",
+      "ends_at": "2027-01-29",
+      "status": "date_corrected",
+      "url": "https://www.ruscable.ru/news/2026/12/01/wire-plaza-2027-otkryta-stranica-meropriyatiya-i-o/"
+    },
+    {
+      "ids": [
+        "ev-2f6ebd4870f7c662"
+      ],
+      "original_date": "2026-12-07",
+      "starts_at": "2026-12-07",
+      "ends_at": "2026-12-08",
+      "status": "date_corrected",
+      "url": "https://xn--b1aedfedwqbdfbnzkf0oe.xn--p1ai/forum"
+    },
+    {
+      "ids": [
+        "ev-696ed8299cd77b31"
+      ],
+      "original_date": "2026-12-08",
+      "starts_at": "2026-12-07",
+      "ends_at": "2026-12-08",
+      "status": "date_corrected",
+      "url": "https://xn--b1aedfedwqbdfbnzkf0oe.xn--p1ai/forum"
+    },
+    {
+      "ids": [
+        "ev-0a93059f9923ba1e"
+      ],
+      "original_date": "2027-06-30",
+      "starts_at": "2027-06-30",
+      "ends_at": "2027-07-02",
+      "status": "date_corrected",
+      "url": "https://pischevka3d.ru/may"
+    },
+    {
+      "ids": [
+        "ev-dc7fddf13f7c8080"
+      ],
+      "original_date": "2027-07-28",
+      "starts_at": "2027-07-28",
+      "ends_at": "2027-07-30",
+      "status": "date_corrected",
+      "url": "https://pischevka3d.ru/milk"
     }
   ]
 }
