@@ -252,6 +252,10 @@ def prepare_catalog(events):
     policy = json.loads((ROOT/'editorial_events.json').read_text(encoding='utf-8'))
     highlights = {entry['id']:entry for entry in policy['featured'] if entry['country'] in policy['priority_countries']}
     corrections = {identifier:entry for entry in policy['corrections'] for identifier in entry['ids'] if canonical_url(entry['url']).startswith('https://')}
+    # Confirmed alternate listings must retain the canonical edition's ID and title on re-import.
+    duplicate_of = policy.get('duplicate_of', {})
+    if duplicate_of:
+        events = sorted(events, key=lambda row: (row.get('id') or stable_id(row)) in duplicate_of)
     groups={}
     out=[]
     removed=[]
@@ -302,7 +306,12 @@ def prepare_catalog(events):
         official=next((u for u in e['source_urls'] if urlsplit(u).netloc.removeprefix('www.') in {'conferos.ru','tadvisersummit.ru','itprize.tadviser.ru','globaltechforum.ru'}),None)
         if official:e['organizer_url']=canonical_url(official)
         candidates=groups.setdefault(e['starts_at'],[])
-        existing=next((x for x in candidates if same_edition(x,e)),None)
+        canonical_id = duplicate_of.get(original_id)
+        if canonical_id:
+            e['id'] = canonical_id
+        existing = next((x for x in candidates if canonical_id and x.get('id') == canonical_id), None)
+        if existing is None:
+            existing=next((x for x in candidates if same_edition(x,e)),None)
         if existing is not None:
             existing['aliases'] = list(dict.fromkeys([*existing.get('aliases',[]), e['title'], *e.get('aliases',[])]))
             # Keep every source and its evidence. Never borrow across dates/editions.
@@ -344,6 +353,10 @@ def prepare_catalog(events):
         if highlight and e.get('country') == highlight['country'] and e['starts_at'] == highlight['starts_at']:
             e['priority_evidence'] = {k:highlight[k] for k in ('url','text')}
             e['vertical'] = highlight['vertical']
+            organizer_url = highlight.get('organizer_url')
+            if organizer_url and canonical_url(organizer_url).startswith('https://'):
+                # Keep the verified public URL: some organizers serve only their www host.
+                e['organizer_url'] = organizer_url
     out.sort(key=lambda x:(x['starts_at'],x['title']))
     return out,removed
 

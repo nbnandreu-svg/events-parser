@@ -37,6 +37,34 @@ class EditorialTests(unittest.TestCase):
         rows, _ = prepare_catalog([row,alias])
         self.assertEqual(to_browser(rows[0])['aliases'], [alias['title']])
 
+    def test_verified_duplicate_keeps_edition_id_on_reimport(self):
+        main = dict(id='original', title='Wire Plaza', starts_at='2030-01-26', ends_at='2030-01-29',
+                    city='Москва', country='Россия', organizer_url='https://example.org/plaza')
+        alias = dict(main, id='alternate', title='Выставка проволоки', organizer_url='https://example.org/wire')
+        session = dict(main, id='session', title='Конференция кабельных заводов')
+        policy = dict(priority_countries=[], featured=[], corrections=[], duplicate_of={'alternate':'original'})
+        with tempfile.TemporaryDirectory() as tmp, patch('catalog_core.ROOT', Path(tmp)):
+            (Path(tmp) / 'editorial_events.json').write_text(json.dumps(policy), encoding='utf-8')
+            rows, _ = prepare_catalog([alias, session, main])
+            self.assertEqual({row['id'] for row in rows}, {'original', 'session'})
+            merged = next(row for row in rows if row['id'] == 'original')
+            self.assertEqual(merged['title'], main['title'])
+            self.assertIn(alias['organizer_url'], merged['source_urls'])
+            fallback, _ = prepare_catalog([alias])
+            self.assertEqual(fallback[0]['id'], 'original')
+
+    def test_featured_keeps_verified_organizer_hostname(self):
+        url = 'https://www.example.org/show/'
+        row = dict(id='show', title='Annual trade show', starts_at='2030-01-10', ends_at='2030-01-11',
+                   city='Пекин', country='Китай', organizer_url=url)
+        feature = dict(id='show', country='Китай', starts_at=row['starts_at'], vertical='apk',
+                       url='https://example.org/report', text='Scale confirmed', organizer_url=url)
+        with tempfile.TemporaryDirectory() as tmp, patch('catalog_core.ROOT', Path(tmp)):
+            policy = dict(priority_countries=['Китай'], featured=[feature], corrections=[])
+            (Path(tmp) / 'editorial_events.json').write_text(json.dumps(policy), encoding='utf-8')
+            rows, _ = prepare_catalog([row])
+            self.assertEqual(to_browser(rows[0])['url'], url)
+
     def test_release_link_survives_next_edition(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
